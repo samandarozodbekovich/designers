@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Login - Newsers{% endblock title %}
+
+{% block content %}
+<div class="container-fluid py-5">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <div class="bg-light rounded p-5">
+                    <div class="text-center mb-4">
+                        <h1 class="display-6">Tizimga kirish</h1>
+                        <p class="text-muted">Davom etish uchun profilingizga kiring</p>
+                    </div>
+                    <form action="{% url 'login' %}" method="post">
+                        {% csrf_token %}
+                        
+                        <div class="row g-4">
+                            {% if error %}
+                            <div class="col-12">
+                                <div class="alert alert-danger border-0 rounded py-3 mb-0">
+                                    <i class="fas fa-exclamation-circle me-2"></i> {{ error }}
+                                </div>
+                            </div>
+                            {% endif %}
+
+                            {% if messages %}
+                                {% for message in messages %}
+                                <div class="col-12">
+                                    <div class="alert alert-{{ message.tags }} border-0 rounded py-3 mb-0">
+                                        {{ message }}
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            {% endif %}
+
+                            <div class="col-12">
+                                <input type="text" class="w-100 form-control border-0 py-3" name="username" placeholder="Foydalanuvchi nomi" required>
+                            </div>
+
+                            <div class="col-12">
+                                <input type="password" class="w-100 form-control border-0 py-3" name="password" placeholder="Parol" required>
+                            </div>
+
+                            <div class="col-12 d-flex justify-content-between align-items-center">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="remember" name="remember">
+                                    <label class="form-check-label" for="remember">Eslab qolish</label>
+                                </div>
+                                <a href="{% url 'password_reset' %}" class="text-primary small">Parolni unutdingizmi?</a>
+                            </div>
+
+                            <div class="col-12">
+                                <button class="w-100 btn btn-primary form-control py-3 text-white fw-bold" type="submit">
+                                    <i class="fas fa-sign-in-alt me-2"></i> Kirish
+                                </button>
+                            </div>
+
+                            <div class="col-12 text-center">
+                                <p class="mb-0 text-muted">Akkountingiz yo'qmi? <a href="{% url 'register' %}" class="text-primary fw-bold">Ro'yxatdan o'tish</a></p>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

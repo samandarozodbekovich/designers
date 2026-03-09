@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    {% if object %}Postni tahrirlash{% else %}Yangi post yaratish{% endif %}
+{% endblock title %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="bg-light rounded p-5">
+                <h2 class="mb-4">{% if object %}Postni tahrirlash{% else %}Yangi post yaratish{% endif %}</h2>
+                
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <div class="row g-4">
+                        <div class="col-12">
+                            <label class="form-label">Sarlavha</label>
+                            {{ form.title }}
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Kategoriyani tanlang</label>
+                            {{ form.category }}
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Mazmuni</label>
+                            {{ form.content }}
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Rasm (ixtiyoriy)</label>
+                            {{ form.image }}
+                            {% if object.image %}
+                                <div class="mt-2">
+                                    <small class="text-muted">Joriy rasm:</small>
+                                    <img src="{{ object.image.url }}" class="img-thumbnail" style="max-height: 100px;">
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary w-100 py-3 text-white">
+                                {% if object %}Saqlash{% else %}Postni joylash{% endif %}
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

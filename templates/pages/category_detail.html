@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <h1>{{ category.name }} kategoriyasi</h1>
+    
+    <div class="row g-4">
+        {% for post in posts %}
+        <div class="col-lg-4">
+            <div class="bg-light rounded">
+                <img src="{{ post.image.url }}" class="img-fluid rounded-top" alt="{{ post.title }}">
+                <div class="p-4">
+                    <a href="{% url 'posts:post_detail' post.pk %}" class="h4">{{ post.title }}</a>
+                    <p>{{ post.content|truncatewords:20 }}</p>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+            <p>Ushbu kategoriyada hali postlar mavjud emas.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

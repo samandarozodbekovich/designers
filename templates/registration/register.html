@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Ro'yxatdan o'tish - Newsers{% endblock title %}
+
+{% block content %}
+<div class="container-fluid py-5">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+                <div class="bg-light rounded p-5">
+                    <div class="text-center mb-4">
+                        <h1 class="display-6">Ro'yxatdan o'tish</h1>
+                        <p class="text-muted">O'z profilingizni yarating va yangiliklardan xabardor bo'ling</p>
+                    </div>
+                    <form action="{% url 'register' %}" method="post">
+                        {% csrf_token %}
+                        <div class="row g-4">
+                            {% if form.errors %}
+                                <div class="alert alert-danger">
+                                    {% for field in form %}
+                                        {% for error in field.errors %}
+                                            <p>{{ field.label }}: {{ error }}</p>
+                                        {% endfor %}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+
+                            <div class="col-lg-6">
+                                <input type="text" class="w-100 form-control border-0 py-3" name="first_name" placeholder="Ismingiz" required>
+                            </div>
+                            <div class="col-lg-6">
+                                <input type="text" class="w-100 form-control border-0 py-3" name="last_name" placeholder="Familiyangiz" required>
+                            </div>
+                            <div class="col-12">
+                                <input type="text" class="w-100 form-control border-0 py-3" name="username" placeholder="Foydalanuvchi nomi" required>
+                            </div>
+                            <div class="col-12">
+                                <input type="email" class="w-100 form-control border-0 py-3" name="email" placeholder="Email manzilingiz" required>
+                            </div>
+                            <div class="col-lg-6">
+                                <input type="password" class="w-100 form-control border-0 py-3" name="password1" placeholder="Parol" required>
+                            </div>
+                            <div class="col-lg-6">
+                                <input type="password" class="w-100 form-control border-0 py-3" name="password2" placeholder="Parolni tasdiqlang" required>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="terms" required>
+                                    <label class="form-check-label" for="terms">Men foydalanish shartlariga roziman</label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <button class="w-100 btn btn-primary form-control py-3 text-white" type="submit">Ro'yxatdan o'tish</button>
+                            </div>
+                            <div class="col-12 text-center">
+                                <p class="mb-0">Profilingiz bormi? <a href="{% url 'login' %}" class="text-primary fw-bold">Kirish</a></p>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

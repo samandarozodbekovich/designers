@@ -1,0 +1,25 @@
+# Python muhiti va kutubxonalar
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Django maxfiy sozlamalari va ma'lumotlar bazasi
+db.sqlite3
+.env
+local_settings.py
+secrets.json
+
+# Media va statik fayllar (odatda serverda saqlanadi)
+media/
+staticfiles/
+
+# VS Code va boshqa IDE sozlamalari
+.vscode/
+.idea/
+.DS_Store
+
+# Loglar va temp fayllar
+*.log
+*.tmp
